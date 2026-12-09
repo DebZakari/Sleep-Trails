@@ -24,7 +24,7 @@ public final class IrisStarSource {
             int separator = part.indexOf("!/");
             if (!Boolean.getBoolean("sleeptrails.adapter.disabled") && "jar".equals(uri.getScheme()) && separator > 0) {
                 Path archive = Path.of(URI.create(part.substring(0, separator)));
-                if (Files.isRegularFile(archive) && StarSource.sha(Files.readAllBytes(archive)).equals(StarSource.PACK_SHA)
+                if (Files.isRegularFile(archive) && StarSource.admittedPack(StarSource.sha(Files.readAllBytes(archive)))
                         && root.normalize().toString().equals("/shaders")) admitted = root.normalize();
             }
         } catch (Exception error) {

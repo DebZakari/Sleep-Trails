@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.9 (2026-12-09)
+
+- Support Complementary Unbound r5.10 alongside r5.9.3 for shader star trails, on the same Vitrail builds as alpha.8. The pack update renamed the archive, so alpha.8 no longer recognized it and left star trails off.
+
 ## 0.1.0-alpha.8 (2026-11-17)
 
 - Support Vitrail `0.13.0-beta.vultrum.8`, which corrects transparent glass shadows. Shader star trails keep working with Complementary Unbound r5.9.3. Vitrail `.7`, `.6`, `.5` and `.4` remain supported.

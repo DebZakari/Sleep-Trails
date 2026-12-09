@@ -1,5 +1,6 @@
 package dev.sleeptrails;
 
+import dev.sleeptrails.shader.StarSource;
 import dev.sleeptrails.vitrail.StarSourcePatch;
 import org.junit.jupiter.api.Test;
 import java.nio.charset.StandardCharsets;
@@ -8,6 +9,11 @@ import java.util.zip.ZipFile;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StarSourcePatchTest {
+    @Test void bothComplementaryUnboundArchivesAreAdmittedAndUnknownArchivesAreNot() {
+        assertTrue(StarSource.admittedPack(StarSource.PACK_SHA));
+        assertTrue(StarSource.admittedPack(StarSource.PACK_SHA_R510));
+        assertFalse(StarSource.admittedPack("0000000000000000000000000000000000000000000000000000000000000000"));
+    }
     @Test void adapterRetainsTheEntireOriginalStarFunctionAndOnlyWrapsItsName() throws Exception {
         var path = Path.of(System.getProperty("sleeptrails.referencePack"));
         try (var zip = new ZipFile(path.toFile())) {

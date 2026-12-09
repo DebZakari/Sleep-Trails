@@ -13,7 +13,6 @@ import java.util.*;
 
 /** In-memory adapter for one content-identified pack. Never writes the pack or distributes its source. */
 public final class StarSourcePatch {
-    public static final String PACK_SHA = StarSource.PACK_SHA;
     public static final String STARS_SHA = StarSource.STARS_SHA;
     private static final Map<ShaderPackSource, Map<String, List<String>>> SOURCES = Collections.synchronizedMap(new WeakHashMap<>());
     private StarSourcePatch() {}
@@ -23,7 +22,7 @@ public final class StarSourcePatch {
     public static void opened(ShaderPackSource source, Path archive) {
         if (Boolean.getBoolean("sleeptrails.adapter.disabled")) return;
         try {
-            if (Files.isRegularFile(archive) && sha(Files.readAllBytes(archive)).equals(PACK_SHA)) {
+            if (Files.isRegularFile(archive) && StarSource.admittedPack(sha(Files.readAllBytes(archive)))) {
                 SOURCES.put(source, new HashMap<>());
                 LoggerFactory.getLogger("sleep_trails").info("Content-identified star adapter enabled for {} (in memory only)", source.packName());
             } else LoggerFactory.getLogger("sleep_trails").info("Star adapter unavailable for {}: unsupported pack identity; clock-only rendering", source.packName());
